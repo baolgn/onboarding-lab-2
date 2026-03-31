@@ -13,4 +13,9 @@ module Exercise1 (
     output [7:0] out
 );
 
+  assign out = (op == 2'd0) ? a + b :
+               (op == 2'd1) ? a - b :
+               (op == 2'd2) ? a & b :
+                              a | b;
+
 endmodule

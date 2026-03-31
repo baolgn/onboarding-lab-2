@@ -21,4 +21,16 @@ module Exercise4 (
     output logic [7:0] out
 );
 
+  always_comb begin
+    if (!cs)
+      out = 8'd0;
+    else
+      case (sel)
+        2'd0:    out = alpha;
+        2'd1:    out = beta;
+        2'd2:    out = gamma;
+        default: out = 8'd0;
+      endcase
+  end
+
 endmodule
