@@ -13,4 +13,14 @@ module Exercise2 (
     output logic [15:0] out
 );
 
+  // xor feedback from taps at bits 15, 13, 12, 10
+  wire feedback = out[15] ^ out[13] ^ out[12] ^ out[10];
+
+  always_ff @(posedge clk) begin
+    if (!nReset)
+      out <= init;
+    else
+      out <= {out[14:0], feedback};
+  end
+
 endmodule
